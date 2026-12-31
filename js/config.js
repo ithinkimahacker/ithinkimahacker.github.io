@@ -5,7 +5,7 @@
 const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
 export const RELAY = LOCAL ? '/relay' : 'https://ithinkimahacker.tortisos.workers.dev';
 
-export const REPO = 'https://github.com/SirCreativeZHLM/i-think-im-a-hacker';
+export const REPO = 'https://github.com/ithinkimahacker/ithinkimahacker.github.io';
 
 /** The day tools/links.mjs last opened every link in the list. */
 export const CHECKED = '31 December 2026';

@@ -23,12 +23,7 @@ a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 <main>
   <h1>Page not found</h1>
   <p>There is nothing at this address. The tools and the leak checks are all on the first page.</p>
-  <a id="home" href="/">Go to the first page</a>
+  <a href="/">Go to the first page</a>
 </main>
-<script>
-// On an address like name.github.io/project/ the first page is one folder down.
-var part = location.pathname.split('/')[1];
-if (/\.github\.io$/.test(location.hostname) && part === 'i-think-im-a-hacker') document.getElementById('home').href = '/' + part + '/';
-</script>
 </body>
 </html>

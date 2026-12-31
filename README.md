@@ -4,7 +4,7 @@ Free OSINT tools that feel illegal to know, on one page. Plus a leak check for y
 
 OSINT means finding things out from public sources. Every tool here only reads what is already public. Nothing here breaks into anything.
 
-**Open it:** https://sircreativezhlm.github.io/i-think-im-a-hacker/
+**Open it:** https://ithinkimahacker.github.io/
 
 ## What is on the page
 
@@ -73,7 +73,7 @@ It opens every link and lists the dead and moved ones. Sites that block robots a
 PLAYWRIGHT_FROM=/folder/with/node_modules/ node tools/links.mjs
 ```
 
-Or [open an issue](https://github.com/SirCreativeZHLM/i-think-im-a-hacker/issues/new) and say which tool.
+Or [open an issue](https://github.com/ithinkimahacker/ithinkimahacker.github.io/issues/new) and say which tool.
 
 ## The relay
 
