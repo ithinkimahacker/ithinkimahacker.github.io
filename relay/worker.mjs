@@ -6,7 +6,7 @@
 import { isSensitive } from '../data/sensitive.js';
 
 /** Only pages on these sites may use the relay. */
-const SITES = ['https://ithinkimahacker.github.io', 'https://sircreativezhlm.github.io'];
+const SITES = ['https://ithinkimahacker.github.io'];
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/;
