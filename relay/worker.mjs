@@ -1,6 +1,7 @@
 // A small relay for the two leak services that do not let a web page ask them directly
 // (LeakCheck and Hudson Rock). It passes one question on, takes anything private out of the answer,
-// and keeps nothing: no log, no cache, no database.
+// and writes nothing down: no log, no cache, no database. It only counts, in memory and for one minute,
+// how often each visitor asked.
 //
 // It runs as a Cloudflare Worker (see wrangler.jsonc). tools/serve.mjs runs the same code on your own computer.
 import { isSensitive } from '../data/sensitive.js';
@@ -61,9 +62,8 @@ async function stealers(kind, value) {
     computers: list.slice(0, 50).map(s => ({
       date: typeof s.date_compromised === 'string' ? s.date_compromised.slice(0, 10) : '',
       // The system name sometimes comes without its first word: "10 (10.0.19045)" is Windows 10.
-      os: typeof s.operating_system === 'string' && !/not found/i.test(s.operating_system) ? s.operating_system.replace(/^(?=\d)/, 'Windows ').slice(0, 60) : '',
-      antivirus: (Array.isArray(s.antiviruses) ? s.antiviruses : [s.antiviruses]).filter(a => typeof a === 'string' && a && !/not found/i.test(a)).map(a => a.slice(0, 40)).slice(0, 5),
-      family: typeof s.stealer_family === 'string' ? s.stealer_family.slice(0, 40) : ''
+      os: typeof s.operating_system === 'string' && !/not found/i.test(s.operating_system) ? s.operating_system.replace(/^(?=(7|8|8\.1|10|11) ?\()/, 'Windows ').slice(0, 60) : '',
+      antivirus: (Array.isArray(s.antiviruses) ? s.antiviruses : [s.antiviruses]).filter(a => typeof a === 'string' && a && !/not found/i.test(a)).map(a => a.slice(0, 40)).slice(0, 5)
     }))
   }, 200];
 }
@@ -72,7 +72,8 @@ async function stealers(kind, value) {
 const asked = new Map();
 const PER_MINUTE = 20;
 function tooFast(visitor, now = Date.now()) {
-  if (asked.size > 5000) asked.clear();
+  // Forget visitors whose minute is over. If the list is still huge after that, start again.
+  if (asked.size > 5000) { for (const [who, times] of asked) if (now - times[times.length - 1] >= 60000) asked.delete(who); if (asked.size > 5000) asked.clear(); }
   const times = (asked.get(visitor) || []).filter(t => now - t < 60000);
   if (times.length >= PER_MINUTE) { asked.set(visitor, times); return true; }
   times.push(now);
@@ -83,13 +84,15 @@ function tooFast(visitor, now = Date.now()) {
 export default {
   async fetch(request, env = {}) {
     const url = new URL(request.url), origin = request.headers.get('origin') || '';
-    if (!SITES.includes(origin) && !LOCAL.test(origin)) return new Response('This relay only answers its own site.', { status: 403 });
+    // A page on your own computer may ask only the copy that tools/serve.mjs runs, never the public relay.
+    if (!SITES.includes(origin) && !(env.LOCAL && LOCAL.test(origin))) return new Response('This relay only answers its own site.', { status: 403 });
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { 'access-control-allow-origin': origin, 'access-control-allow-methods': 'GET', 'access-control-max-age': '86400', vary: 'origin' } });
     if (request.method !== 'GET') return reply({ error: 'method' }, 405, origin);
 
     // A few questions a minute for each visitor, so nobody can use this to look up lists of people.
     // Cloudflare's own counter is loose and lets short bursts through, so each running copy also counts by itself.
-    const visitor = request.headers.get('cf-connecting-ip') || 'unknown';
+    // One home or phone often has a whole block of IPv6 addresses, so those are counted by their first half.
+    const ip = request.headers.get('cf-connecting-ip') || 'unknown', visitor = ip.includes(':') ? ip.split(':').slice(0, 4).join(':') : ip;
     if (tooFast(visitor)) return reply({ error: 'busy' }, 429, origin);
     if (env.LIMIT) {
       const { success } = await env.LIMIT.limit({ key: visitor });

@@ -47,6 +47,8 @@ const tumblr = async u => {
     throw new Error(r.status);
   } catch (error) {
     if (error.name !== 'TypeError') throw error;
+    // Ask once more first, so one lost request is not taken for a closed answer.
+    try { const again = await ask(api(u)); if (again.ok) return true; if (again.status === 404) return false; } catch (second) { if (second.name !== 'TypeError') throw second; }
     if ((await ask(api(`no-such-blog-${Math.random().toString(36).slice(2)}`))).status === 404) return true;
     throw error;
   }

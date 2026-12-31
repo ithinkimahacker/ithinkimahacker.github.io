@@ -43,7 +43,7 @@ Everything on the page works on you too. The list called **Remove yourself** sho
 
 ## Run it on your own computer
 
-You need Node.js 20 or newer. There is nothing to install.
+You need Node.js 20.11 or newer. There is nothing to install.
 
 ```sh
 node tools/serve.mjs
@@ -92,7 +92,7 @@ To run a relay for a copy of your own:
 npx wrangler deploy --config relay/wrangler.jsonc
 ```
 
-Put the address it prints into `js/config.js` as `RELAY`, and add your site’s address to `SITES` at the top of `relay/worker.mjs`. An empty `RELAY` switches it off.
+Put the address it prints into `js/config.js` as `RELAY`, and add your site’s address to `SITES` at the top of `relay/worker.mjs`. To switch the relay off, set `RELAY` to `''`.
 
 ## Other tools in this folder
 

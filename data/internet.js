@@ -10,7 +10,7 @@ export default {
           ['ICANN Lookup', 'https://lookup.icann.org/', 'The official registration record of a domain.'],
           ['who.is', 'https://who.is/', 'Registration and DNS records of a domain on one page.'],
           ['DomainTools Whois', 'https://whois.domaintools.com/', 'Registration records with some of their history.', 'l'],
-          ['Whoxy', 'https://www.whoxy.com/', 'Reverse WHOIS: other domains registered with the same name or email.', 'p l'],
+          ['Whoxy', 'https://www.whoxy.com/', 'Reverse WHOIS: domains registered by the same company or with the same keyword. Name and email searches hide the domains unless you pay.', 'l'],
           ['ViewDNS.info', 'https://viewdns.info/', 'Twenty look-ups in one place: sites on the same server, old addresses, reverse WHOIS.'],
           ['Whoisology', 'https://whoisology.com/', 'Links domains that share an owner detail.', 'a l']
         ] },
@@ -42,7 +42,7 @@ export default {
         { title: 'Who and where', tools: [
           ['IPinfo', 'https://ipinfo.io/', 'Owner, rough place and kind of any IP address.'],
           ['IP Location', 'https://www.iplocation.net/', 'Compares what several location databases say about an IP.'],
-          ['MaxMind demo', 'https://www.maxmind.com/en/geoip-demo', 'The location database most websites use. Try 25 addresses a day.'],
+          ['MaxMind demo', 'https://www.maxmind.com/en/geoip-demo', 'A widely used location database. Try up to 25 addresses at a time.'],
           ['Hurricane Electric BGP', 'https://bgp.he.net/', 'Which networks a company owns and who they connect to.'],
           ['bgp.tools', 'https://bgp.tools/', 'A clear view of any network and its routes.'],
           ['RIPEstat', 'https://stat.ripe.net/', 'Everything known about an IP range or network, with history.'],
@@ -76,27 +76,26 @@ export default {
           ['FOFA', 'https://en.fofa.info/', 'Searches devices and sites by what they run.', 'a l'],
           ['Netlas', 'https://netlas.io/', 'Scans of the whole internet, with domains and certificates.', 'a l'],
           ['Criminal IP', 'https://www.criminalip.io/', 'Scores how risky an IP or domain is, with what runs on it.', 'a l'],
-          ['LeakIX', 'https://leakix.net/', 'Lists servers that are leaking data or are badly set up.', 'p'],
+          ['LeakIX', 'https://leakix.net/', 'Lists servers that are leaking data or are badly set up.', 'p l'],
           ['ONYPHE', 'https://www.onyphe.com/', 'A search engine for what companies leave open to the internet.', 'a l'],
           ['FullHunt', 'https://fullhunt.io/', 'Finds everything a company has facing the internet.', 'a l'],
-          ['Hunter.how', 'https://hunter.how/', 'Another device search engine with a generous free tier.', 'a l'],
+          ['Hunter.how', 'https://hunter.how/', 'Another search engine for devices that are online.', 'a l'],
           ['GrayhatWarfare', 'https://buckets.grayhatwarfare.com/', 'Searches the files in open cloud storage buckets.', 'p l']
         ] }
       ]
     },
     {
-      id: 'websites', title: 'Websites and archives', icon: 'clock-counter-clockwise', desc: 'See what a page said before it changed, and open links without risk.',
+      id: 'websites', title: 'Websites and archives', icon: 'clock-counter-clockwise', desc: 'See what a page said before it changed, and open links with less risk.',
       sections: [
         { title: 'Go back in time', tools: [
           ['Wayback Machine', 'https://web.archive.org/', 'Old versions of almost any web page, back to 1996.'],
-          ['archive.today', 'https://archive.ph/', 'Saves a page as it looks right now, and keeps it.'],
           ['CachedView', 'https://cachedview.nl/', 'Looks for a saved copy of a page in several caches.'],
           ['Common Crawl', 'https://index.commoncrawl.org/', 'An open copy of billions of web pages that you can search by address.'],
           ['Carbon Date', 'https://carbondate.cs.odu.edu/', 'Estimates when a web page was first made.'],
           ['Visualping', 'https://visualping.io/', 'Tells you when a page changes.', 'a l']
         ] },
         { title: 'Look before you click', tools: [
-          ['urlscan.io', 'https://urlscan.io/', 'Opens a link for you and shows a screenshot and everything the page loaded.', 'p'],
+          ['urlscan.io', 'https://urlscan.io/', 'Opens a link for you and shows a screenshot and everything the page loaded. Public scans can be seen by anyone, so pick Private for personal links.', 'p'],
           ['Browserling', 'https://www.browserling.com/', 'Opens a risky link in a throwaway browser that is not on your computer.', 'l'],
           ['CheckShortURL', 'https://checkshorturl.com/', 'Shows where a short link really goes.'],
           ['WhereGoes', 'https://wheregoes.com/', 'Lists every stop a link makes before the final page.'],
@@ -117,7 +116,7 @@ export default {
       id: 'search', title: 'Search and dorks', icon: 'list-magnifying-glass', desc: 'A dork is a search written so exactly that it finds things nobody meant to show.',
       sections: [
         { title: 'Dorks', tools: [
-          ['Google Hacking Database', 'https://www.exploit-db.com/google-hacking-database', 'Thousands of ready Google searches that find open files, cameras and logins.', 'p'],
+          ['Google Hacking Database', 'https://www.exploit-db.com/google-hacking-database', 'Thousands of ready Google searches that show what sites leave open by mistake.', 'p'],
           ['DorkSearch', 'https://dorksearch.com/', 'Builds Google dorks from ready-made parts.'],
           ['Google Advanced Search', 'https://www.google.com/advanced_search', 'Search one site, one file type or one date range without learning the codes.']
         ] },
@@ -129,15 +128,15 @@ export default {
           ['Brave Search', 'https://search.brave.com/', 'Its own index, not a copy of Google or Bing.'],
           ['Mojeek', 'https://www.mojeek.com/', 'A small independent index with different results.'],
           ['Marginalia', 'https://marginalia-search.com/', 'Finds small, old-style websites that big engines bury.'],
-          ['SearXNG', 'https://searx.space/', 'Asks many search engines at once, without tracking.'],
+          ['SearXNG', 'https://searx.space/', 'Asks many search engines at once, without tracking. Pick a public server from this list.'],
         ] },
         { title: 'Search inside things', tools: [
           ['grep.app', 'https://grep.app/', 'Searches the code of a million public Git projects in a second.'],
-          ['GitHub code search', 'https://github.com/search?type=code', 'Finds passwords, keys and internal names that people pushed by mistake.', 'a'],
-          ['SearchCode', 'https://searchcode.com/', 'Searches public source code from many code hosts.'],
+          ['GitHub code search', 'https://github.com/search?type=code', 'Searches all public code. Companies use it to find keys and passwords they pushed by mistake.', 'a'],
+          ['SearchCode', 'https://searchcode.com/', 'Searches and analyses the code of one public Git project at a time.'],
           ['NAPALM FTP Indexer', 'https://www.searchftps.net/', 'Searches the files on public FTP servers.', 'p'],
           ['DocumentCloud', 'https://www.documentcloud.org/', 'Millions of source documents that newsrooms uploaded.'],
-          ['Listen Notes', 'https://www.listennotes.com/', 'Searches podcasts by what was said in them.', 'l'],
+          ['Listen Notes', 'https://www.listennotes.com/', 'Searches millions of podcasts by topic, person or place.', 'l'],
           ['GDELT', 'https://www.gdeltproject.org/', 'Follows the world’s news in 100 languages, searchable by place and theme.']
         ] },
         { title: 'Get told', tools: [
@@ -152,13 +151,12 @@ export default {
       sections: [
         { title: 'Hidden details in documents', tools: [
           ['FOCA', 'https://github.com/ElevenPaths/FOCA', 'Pulls names, software and folder paths out of a company’s public documents.', 'i'],
-          ['Metagoofil', 'https://github.com/opsdisk/metagoofil', 'Finds a domain’s public documents with Google and downloads them.', 'i'],
           ['HexEd.it', 'https://hexed.it/', 'Opens any file byte by byte, in your browser.']
         ] },
         { title: 'Code and its history', tools: [
           ['Software Heritage', 'https://archive.softwareheritage.org/', 'An archive of public source code, also of projects that were deleted.'],
           ['GH Archive', 'https://www.gharchive.org/', 'Every public GitHub event since 2011, so deleted things can still be found.'],
-          ['GitFive', 'https://github.com/mxrch/GitFive', 'Finds the names and emails behind a GitHub account.', 'i'],
+          ['GitFive', 'https://github.com/mxrch/GitFive', 'Finds the names and emails behind a GitHub account.', 'i a'],
           ['TruffleHog', 'https://github.com/trufflesecurity/trufflehog', 'Finds passwords and keys left in code and its history.', 'i'],
           ['Gitleaks', 'https://github.com/gitleaks/gitleaks', 'Scans a Git project for secrets.', 'i'],
           ['deps.dev', 'https://deps.dev/', 'Who made a software package, what it depends on and its known holes.']

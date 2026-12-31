@@ -9,7 +9,7 @@ const settle = p => Promise.resolve(p).then(value => ({ value }), error => ({ er
 
 /** Leaks from adult, dating and other private sites are counted but never named. The list loads when first needed. */
 let hide;
-const sensitive = () => hide ||= import('../data/sensitive.js').then(m => m.isSensitive);
+const sensitive = () => hide ||= import('../data/sensitive.js').then(m => m.isSensitive).catch(error => { hide = null; throw error; });
 
 async function relay(path) {
   const r = await ask(RELAY + path, { timeout: 25000 });
@@ -92,8 +92,10 @@ function stealerBlock(res, thing) {
   if (res.error) return notice('', esc(problem(res.error, 'Hudson Rock')));
   const list = res.value.computers || [];
   if (!list.length) return '<p class="look-lead">Not found in logs from computers that had password-stealing malware.</p>';
-  return notice('error', `<b>${plural(list.length, 'infected computer')} had logins for this ${thing}.</b>The malware copied every password saved in that browser. Change them all, from a device you trust.`)
-    + group(list.slice(0, 10).map(c => row(c.date ? `Infected on ${esc(when(c.date))}` : 'Infected, date not known', [c.os, c.antivirus?.length ? `Antivirus: ${c.antivirus.join(', ')}` : ''].filter(Boolean).map(esc).join(' · '))));
+  const line = c => row(c.date ? `Infected on ${esc(when(c.date))}` : 'Infected, date not known', [c.os, c.antivirus?.length ? `Antivirus: ${c.antivirus.join(', ')}` : ''].filter(Boolean).map(esc).join(' · '));
+  const first = list.slice(0, 10), rest = list.slice(10);
+  return notice('error', `<b>${plural(Math.max(list.length, Number(res.value.count) || 0), 'infected computer')} had logins for this ${thing}.</b>The malware copied every password saved in that browser. Change them all, from a device you trust.`)
+    + group(first.map(line)) + (rest.length ? more(`Show ${count(rest.length)} more`, group(rest.map(line))) : '');
 }
 
 /* ---------- Email ---------- */
@@ -106,7 +108,7 @@ const email = {
     : 'The address goes from your browser straight to XposedOrNot. This site has no server and keeps nothing.',
   clean(text) {
     const q = text.toLowerCase();
-    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(q) ? { query: q, shown: q } : { message: 'That does not look like an email address. It needs an @ and a dot, like name@example.com.' };
+    return /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/.test(q) ? { query: q, shown: q } : { message: 'That does not look like an email address. It needs an @ and a dot, like name@example.com.' };
   },
   async run(q, out, alive) {
     out.innerHTML = thinking('Looking it up');
@@ -117,7 +119,7 @@ const email = {
     const easy = shown.filter(x => ['plaintext', 'easytocrack'].includes(x.risk)).length;
     const missing = [xon.error && 'XposedOrNot', lc.error && 'LeakCheck'].filter(Boolean);
     out.innerHTML = (found
-      ? notice('warn', `<b>Found in ${plural(found, 'leak')}.</b>Change the password on these sites, and anywhere else you used the same one.${easy ? ` In ${easy} of them the passwords were easy to read.` : ''}${hiddenLine(hidden, found)}`)
+      ? notice('warn', `<b>Found in ${plural(found, 'leak')}.</b>Change the password on ${found === 1 ? 'that site' : 'these sites'}, and anywhere else you used the same one.${!easy ? '' : found === 1 ? ' Its passwords were easy to read.' : ` In ${easy} of them the passwords were easy to read.`}${hiddenLine(hidden, found)}`)
       : notice('ok', '<b>Not found in any leak we can see.</b>New leaks appear all the time, so check again now and then.'))
       + (missing.length ? notice('', `${esc(missing.join(' and '))} did not answer, so this list may be short.`) : '')
       + leakList(shown)
@@ -141,6 +143,8 @@ const LINE = {
   MOBILE: 'Mobile', FIXED_LINE: 'Landline', FIXED_LINE_OR_MOBILE: 'Landline or mobile', TOLL_FREE: 'Free to call', PREMIUM_RATE: 'Premium rate, costs extra to call',
   VOIP: 'Internet phone (VoIP)', SHARED_COST: 'Shared cost', PERSONAL_NUMBER: 'Personal number', PAGER: 'Pager', UAN: 'Company number', VOICEMAIL: 'Voicemail'
 };
+/** Codes for free, satellite and other world-wide numbers. */
+const WORLD = ['800', '808', '870', '878', '881', '882', '883', '888', '979'];
 const phone = {
   id: 'phone', title: 'Phone number', icon: 'phone', desc: 'See if a phone number is in a known data leak, and what the number itself gives away.',
   label: 'Phone number', placeholder: '+65 8123 4567', attrs: 'type="tel" inputmode="tel" autocomplete="off"', blank: 'Type a phone number with its country code, like +65 8123 4567.',
@@ -150,6 +154,8 @@ const phone = {
   async clean(text) {
     const lib = await loadPhone();
     const home = (navigator.language.match(/-([A-Za-z]{2})\b/) || [])[1]?.toUpperCase();
+    // 00 in front of a country code means the same as +.
+    text = text.trim().replace(/^00(?=[1-9])/, '+');
     const n = lib.parsePhoneNumberFromString(text, text.startsWith('+') ? undefined : home);
     if (!n || !n.isPossible()) return { message: 'That is not a whole phone number. Type it with the country code, like +65 8123 4567.' };
     return { query: n.number, shown: n.formatInternational(), number: n };
@@ -157,13 +163,12 @@ const phone = {
   async run(q, out, alive, { number: n }) {
     const digits = q.slice(1), place = n.country ? new Intl.DisplayNames(['en'], { type: 'region' }).of(n.country) : '';
     const info = `<h3>About this number</h3>${facts([
-      ['Country', place ? esc(place) : `<span class="muted">Shared by several countries (+${esc(n.countryCallingCode)})</span>`],
+      ['Country', place ? esc(place) : `<span class="muted">${WORLD.includes(String(n.countryCallingCode)) ? 'Not tied to one country' : 'Shared by several countries'} (+${esc(n.countryCallingCode)})</span>`],
       LINE[n.getType()] && ['Type', LINE[n.getType()]],
-      ['Written at home', esc(n.formatNational())],
+      ['Written inside the country', esc(n.formatNational())],
       !n.isValid() && ['Looks real', 'No. It has the right length, but that country does not use numbers that start like this.']
     ])}`;
     const elsewhere = `<h3>Check it elsewhere</h3>${group([
-      !RELAY && linkRow(HIBP, 'Have I Been Pwned', 'Type the number there to see which leaks it is in.'),
       !RELAY && linkRow('https://leakcheck.io/', 'LeakCheck', 'Searches billions of leaked records by phone number.'),
       linkRow(`https://wa.me/${digits}`, 'WhatsApp', 'Opens a chat. If the number is on WhatsApp you see its name and photo.'),
       linkRow(`https://t.me/+${digits}`, 'Telegram', 'Shows the account, if its owner lets people find it by number.'),
@@ -176,7 +181,7 @@ const phone = {
     const [lc, isSensitive] = await Promise.all([settle(relay(`/leaks?q=${digits}`)), sensitive()]);
     if (!alive()) return false;
     out.innerHTML = leakCheckBlock(lc, isSensitive, { thing: 'number', owner: 'Expect more spam calls and fake messages. Be careful with texts that ask you to log in or pay.' })
-      + `<p class="group-note">Checked with ${link(SOURCES.lc[1], 'LeakCheck')}. ${link(HIBP, 'Have I Been Pwned')} checks phone numbers too.</p>` + info + elsewhere;
+      + (lc.error ? '' : `<p class="group-note">Checked with ${link(SOURCES.lc[1], 'LeakCheck')}.</p>`) + info + elsewhere;
     return !lc.error;
   }
 };
@@ -185,10 +190,10 @@ const phone = {
 
 const username = {
   id: 'username', title: 'Username', icon: 'user-circle', desc: `See where a username has an account, on ${SITES.length} sites at once, and whether it is in a known data leak.`,
-  label: 'Username', placeholder: 'Username', attrs: 'type="text" autocomplete="off"', blank: 'Type a username.',
+  label: 'Username', placeholder: 'name_123', attrs: 'type="text" autocomplete="off"', blank: 'Type a username.',
   note: RELAY
-    ? `Your browser asks each of the ${SITES.length} sites if the name exists. The name also goes to LeakCheck and Hudson Rock. This site keeps nothing.`
-    : `Your browser asks each of the ${SITES.length} sites if the name exists. This site has no server and keeps nothing.`,
+    ? `Your browser asks ${SITES.length} sites if the name exists, a few of them through a public lookup service. The name also goes to LeakCheck and Hudson Rock. This site keeps nothing.`
+    : `Your browser asks ${SITES.length} sites if the name exists, a few of them through a public lookup service. This site has no server and keeps nothing.`,
   clean(text) {
     const u = text.replace(/^@/, '');
     return /^[A-Za-z0-9._-]{2,40}$/.test(u) ? { query: u, shown: u } : { message: 'A username here is 2 to 40 letters, numbers, dots, dashes or underscores, with no spaces.' };
@@ -200,8 +205,10 @@ const username = {
       if (!alive()) return;
       const found = SITES.filter(s => state.get(s) === true), gone = SITES.filter(s => state.get(s) === false), silent = SITES.filter(s => state.get(s) === null), left = SITES.length - state.size;
       const asked = found.length + gone.length;
+      // The count changes 47 times. A screen reader should only hear the end.
+      left ? accounts.setAttribute('aria-busy', 'true') : accounts.removeAttribute('aria-busy');
       accounts.innerHTML = `<h3>Accounts</h3>`
-        + (left ? thinking(`Asked ${state.size} of ${SITES.length} sites`) : `<p class="look-lead">${found.length ? `Found on ${found.length} of the ${asked} sites that answered.` : `No account with this name on the ${asked} sites that answered.`}</p>`)
+        + (left ? thinking(`Asked ${state.size} of ${SITES.length} sites`) : `<p class="look-lead">${found.length ? `Found on ${found.length} of the ${asked} sites that answered.` : asked ? `No account with this name on the ${asked} sites that answered.` : 'No site answered. Check your connection and try again in a minute.'}</p>`)
         + (found.length ? group(found.map(s => linkRow(s.page(u), s.name, s.page(u).replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')))) : '')
         + (left ? '' : (gone.length ? more(`Not found on ${plural(gone.length, 'site')}`, names(gone.map(s => esc(s.name)))) : '')
           + (silent.length ? more(`${plural(silent.length, 'site')} gave no clear answer`, names(silent.map(s => link(s.page(u), s.name)))) : '')
@@ -223,7 +230,7 @@ const username = {
         complete = !lc.error && !hr.error;
         leaks.innerHTML = `<h3>Leaks</h3>${leakCheckBlock(lc, isSensitive, { thing: 'username', owner: 'Different people use the same username on different sites, so some of these may not be yours.' })}`
           + `<h3>Password-stealing malware</h3>${stealerBlock(hr, 'username')}`
-          + `<p class="group-note">Checked with ${link(SOURCES.lc[1], 'LeakCheck')} and ${link(SOURCES.hr[1], 'Hudson Rock')}.</p>`;
+          + (lc.error && hr.error ? '' : `<p class="group-note">Checked with ${[!lc.error && link(SOURCES.lc[1], 'LeakCheck'), !hr.error && link(SOURCES.hr[1], 'Hudson Rock')].filter(Boolean).join(' and ')}.</p>`);
       })
       : (leaks.innerHTML = `<h3>Leaks</h3>${group([linkRow('https://leakcheck.io/', 'LeakCheck', 'Searches leaked records by username.'), linkRow(SOURCES.hr[1], 'Hudson Rock', 'Says if password-stealing malware took logins with this username.')])}`);
     await Promise.all([asking, leaking]);

@@ -20,9 +20,9 @@ export const threats = {
       id: 'malware', title: 'Malware and scams', icon: 'bug', desc: 'Check a file, a link or a site before you trust it.',
       sections: [
         { title: 'Check a file or link', tools: [
-          ['VirusTotal', 'https://www.virustotal.com/', 'Scans a file, link, domain or IP with 70 antivirus engines.'],
+          ['VirusTotal', 'https://www.virustotal.com/', 'Scans a file, link, domain or IP with 70 antivirus engines. Uploaded files are shared with security companies, so do not send private ones.'],
           ['Hybrid Analysis', 'https://hybrid-analysis.com/', 'Runs a suspect file in a safe box and shows what it does.'],
-          ['ANY.RUN', 'https://any.run/', 'A safe box you can click around in while the malware runs.', 'a l'],
+          ['ANY.RUN', 'https://any.run/', 'A safe box you can click around in while the malware runs. Free runs are public.', 'a l'],
           ['Triage', 'https://tria.ge/', 'A fast malware sandbox with public reports.', 'a'],
           ['Kaspersky OpenTIP', 'https://opentip.kaspersky.com/', 'What Kaspersky knows about a file, link or IP.'],
           ['Talos Reputation', 'https://talosintelligence.com/reputation_center', 'Cisco’s reputation score for an IP or domain.']
@@ -34,9 +34,9 @@ export const threats = {
           ['URLhaus', 'https://urlhaus.abuse.ch/', 'Links that are handing out malware right now.']
         ] },
         { title: 'For researchers', tools: [
-          ['MalwareBazaar', 'https://bazaar.abuse.ch/', 'Malware samples shared between researchers.'],
+          ['MalwareBazaar', 'https://bazaar.abuse.ch/', 'Malware samples shared between researchers. The files are real malware.'],
           ['ThreatFox', 'https://threatfox.abuse.ch/', 'Addresses and files tied to known malware.'],
-          ['vx-underground', 'https://vx-underground.org/', 'The largest public library of malware code, samples and papers.', 'p'],
+          ['vx-underground', 'https://vx-underground.org/', 'The largest public library of malware code, samples and papers. The samples are real and can harm your computer.', 'p'],
           ['Malpedia', 'https://malpedia.caad.fkie.fraunhofer.de/', 'An encyclopedia of malware families and the groups behind them.'],
           ['OTX', 'https://otx.alienvault.com/', 'Threat reports that researchers share with each other.', 'a'],
           ['Pulsedive', 'https://pulsedive.com/', 'Looks up an IP, domain or link in many threat feeds.', 'l'],
@@ -68,7 +68,7 @@ export const more = {
           ['The Ultimate OSINT Collection', 'https://start.me/p/DPYPMz/the-ultimate-osint-collection', 'A large page of tools, blogs and courses.'],
           ['MetaOSINT', 'https://metaosint.github.io/', 'Ranks tools by how many other lists name them.'],
           ['OSINT Dojo', 'https://www.osintdojo.com/', 'Resources and a path for beginners.'],
-          ['OSINT Combine', 'https://www.osintcombine.com/tools', 'Free tools from a training company.']
+          ['OSINT Combine', 'https://www.osintcombine.com/free-osint-tools', 'Free tools from a training company.']
         ] },
         { title: 'Do many look-ups at once', tools: [
           ['osint.rocks', 'https://osint.rocks/', 'Runs Holehe, GHunt, Maigret and others from a web page. Nothing to install.', 'p'],
@@ -88,7 +88,6 @@ export const more = {
           ['Sofia Santos’ exercises', 'https://gralhix.com/list-of-osint-exercises/', 'Over 30 geolocation and research puzzles with worked answers.'],
           ['OpenGuessr', 'https://openguessr.com/', 'Guess where a street photo was taken. Free, no account.'],
           ['GeoGuessr', 'https://www.geoguessr.com/', 'The well-known guess-the-place game.', 'a l'],
-          ['Sourcing Games', 'https://sourcing.games/', 'Search puzzles made for recruiters, good for anyone.'],
           ['Hacktoria', 'https://hacktoria.com/', 'Story-based practice cases.'],
           ['TryHackMe OhSINT', 'https://tryhackme.com/room/ohsint', 'A beginner room: what can you learn from one photo?', 'a']
         ] },

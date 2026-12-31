@@ -11,10 +11,9 @@ export default {
           ['Companies House', 'https://find-and-update.company-information.service.gov.uk/', 'Every company, with its directors, their birth months and the filed accounts.', 'p UK'],
           ['SEC EDGAR', 'https://www.sec.gov/edgar/search/', 'Search the full text of every filing by listed companies since 2001.', 'US'],
           ['ICIJ Offshore Leaks', 'https://offshoreleaks.icij.org/', 'Who is behind 800,000 offshore companies, from the Panama Papers and other leaks.', 'p'],
-          ['OCCRP Aleph', 'https://aleph.occrp.org/', 'Company records, leaks and court files gathered by investigative reporters.'],
+          ['OCCRP Aleph Pro', 'https://aleph.occrp.org/', 'Company records, leaks and court files gathered by investigative reporters. You must apply for an account, which takes about three days.', 'a'],
           ['North Data', 'https://www.northdata.com/', 'European company records drawn as a web of people and firms.', 'EU l'],
           ['GLEIF', 'https://search.gleif.org/', 'The worldwide register of company IDs, with who owns whom.'],
-          ['Corporation Wiki', 'https://www.corporationwiki.com/', 'Draws the links between officers and their other companies.', 'US'],
           ['BizFile', 'https://www.bizfile.gov.sg/', 'The company register. A name search is free.', 'SG l'],
           ['Crunchbase', 'https://www.crunchbase.com/', 'Startups, their founders, funding and investors.', 'a l'],
           ['LittleSis', 'https://littlesis.org/', 'Maps who knows whom among powerful people and companies.']
@@ -38,7 +37,7 @@ export default {
           ['H1B Data', 'https://h1bdata.info/', 'The exact salaries companies filed for visa workers, by company and job.', 'p US'],
           ['Levels.fyi', 'https://www.levels.fyi/', 'Pay at tech companies by level, sent in by employees.'],
           ['Nonprofit Explorer', 'https://projects.propublica.org/nonprofits/', 'Tax filings of charities, with what their top people are paid.', 'US'],
-          ['Charity Commission', 'https://register-of-charities.charitycommission.gov.uk/', 'Accounts, trustees and pay bands of every charity.', 'UK']
+          ['Charity Commission', 'https://register-of-charities.charitycommission.gov.uk/', 'Accounts, trustees and pay bands of every charity in England and Wales.', 'UK']
         ] }
       ]
     },
@@ -50,7 +49,7 @@ export default {
           ['CourtListener', 'https://www.courtlistener.com/', 'Millions of US court opinions and filings.', 'US'],
           ['BAILII', 'https://www.bailii.org/', 'Court judgments of the UK and Ireland.', 'UK'],
           ['eLitigation', 'https://www.elitigation.sg/gd', 'Court judgments.', 'SG'],
-          ['WorldLII', 'http://www.worldlii.org/', 'Court decisions from 120 countries in one search.'],
+          ['WorldLII', 'http://www.worldlii.org/', 'Court decisions and laws from over 120 countries and regions in one search.'],
           ['Federal inmate locator', 'https://www.bop.gov/inmateloc/', 'Find anyone held in a US federal prison since 1982.', 'p US'],
           ['Interpol Red Notices', 'https://www.interpol.int/How-we-work/Notices/Red-Notices/View-Red-Notices', 'People wanted around the world.'],
           ['FBI Most Wanted', 'https://www.fbi.gov/wanted', 'Wanted and missing people, with rewards.', 'US'],
@@ -87,7 +86,7 @@ export default {
       ]
     },
     {
-      id: 'crypto', title: 'Crypto', icon: 'currency-btc', desc: 'Every payment is public for ever. These read the ledger and put names on wallets.',
+      id: 'crypto', title: 'Crypto', icon: 'currency-btc', desc: 'On these chains every payment is public for ever. These read the ledger and put names on wallets.',
       sections: [
         { title: 'Read the ledger', tools: [
           ['Blockchain.com Explorer', 'https://www.blockchain.com/explorer', 'Look up any Bitcoin or Ethereum address or payment.'],
@@ -98,7 +97,8 @@ export default {
           ['BscScan', 'https://bscscan.com/', 'The same for BNB Chain.']
         ] },
         { title: 'Follow the money', tools: [
-          ['Arkham', 'https://intel.arkm.com/', 'Puts names on wallets: exchanges, funds and famous people.', 'p a'],
+          ['Whale Alert', 'https://whale-alert.io/', 'Very large transfers, as they happen.'],
+          ['Arkham', 'https://arkm.com/', 'Puts names on wallets: exchanges, funds and famous people.', 'p a'],
           ['DeBank', 'https://debank.com/', 'Everything a wallet holds, across chains and apps.'],
           ['MetaSleuth', 'https://metasleuth.io/', 'Draws where money went, across chains.', 'l'],
           ['Breadcrumbs', 'https://www.breadcrumbs.app/', 'Draws the path of funds as a graph you can share.', 'a l'],
@@ -107,8 +107,7 @@ export default {
           ['Dune', 'https://dune.com/', 'Charts and data that people built from blockchain records.', 'a']
         ] },
         { title: 'Scams', tools: [
-          ['Chainabuse', 'https://www.chainabuse.com/', 'Reports of addresses used in scams.'],
-          ['Whale Alert', 'https://whale-alert.io/', 'Very large transfers, as they happen.']
+          ['Chainabuse', 'https://www.chainabuse.com/', 'Reports of addresses used in scams.']
         ] }
       ]
     }

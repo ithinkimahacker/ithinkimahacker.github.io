@@ -8,28 +8,28 @@ export default {
       sections: [
         { title: 'Search with a picture', tools: [
           ['Google Lens', 'https://lens.google.com/', 'Finds where a picture appears and names what is in it.'],
-          ['Yandex Images', 'https://yandex.com/images/', 'Often the best at matching faces and places.', 'p'],
+          ['Yandex Images', 'https://yandex.com/images/', 'Reverse image search from Russia. Strong at matching faces and places.', 'p'],
           ['Bing Images', 'https://www.bing.com/images', 'Click the camera to search with a picture. It can also search one part of a picture.'],
           ['TinEye', 'https://tineye.com/', 'Finds the oldest and the largest copy of a picture.'],
-          ['Copyseeker', 'https://copyseeker.net/', 'Reverse image search that lists every page using a picture.'],
+          ['Copyseeker', 'https://copyseeker.net/', 'Reverse image search that lists pages using a picture.'],
           ['Lenso', 'https://lenso.ai/', 'Reverse search by face, by place or for copies.', 'l'],
           ['SauceNAO', 'https://saucenao.com/', 'Finds the artist and source of drawings and anime art.'],
           ['trace.moe', 'https://trace.moe/', 'Names the anime, the episode and the second from one screenshot.'],
           ['Search by Image', 'https://github.com/dessant/search-by-image', 'A browser add-on: right-click a picture to search 30 engines.', 'i']
         ] },
         { title: 'Faces', tools: [
-          ['PimEyes', 'https://pimeyes.com/', 'Finds other photos of a face across the web. Seeing where they are costs money.', 'p l'],
+          ['PimEyes', 'https://pimeyes.com/', 'Finds where photos of your own face appear on the web. Its rules forbid looking up strangers, and seeing the pages costs money.', 'p l'],
           ['FaceCheck.ID', 'https://facecheck.id/', 'Matches a face to social profiles, news stories and mugshots.', 'l'],
           ['Search4faces', 'https://search4faces.com/', 'Finds a face among VK, OK and TikTok profile photos.']
         ] },
         { title: 'Hidden details', tools: [
           ['ExifTool', 'https://exiftool.org/', 'Reads every hidden detail in a photo or file: camera, time and place.', 'i'],
-          ['Jimpl', 'https://jimpl.com/', 'Shows where and when a photo was taken, in your browser.'],
-          ['Pic2Map', 'https://www.pic2map.com/', 'Puts a photo on a map from the place saved inside it.'],
+          ['Jimpl', 'https://jimpl.com/', 'Upload a photo to see where and when it was taken. The site deletes it after 24 hours.'],
+          ['Pic2Map', 'https://www.pic2map.com/', 'Puts a photo on a map from the place saved inside it. Tick “Keep photos private” first, or the upload can become public.'],
           ['Metadata2Go', 'https://www.metadata2go.com/', 'Reads the hidden details of photos, videos and documents.']
         ] },
         { title: 'Real or fake', tools: [
-          ['FotoForensics', 'https://fotoforensics.com/', 'Shows which parts of a picture were edited.'],
+          ['FotoForensics', 'https://fotoforensics.com/', 'Shows error levels and hidden details that can point to an edit. It does not say if a picture is fake.'],
           ['Forensically', 'https://29a.ch/photo-forensics/', 'Finds copied areas, odd noise and edits, in your browser.'],
           ['InVID', 'https://www.invid-project.eu/tools-and-services/invid-verification-plugin/', 'A browser add-on reporters use to check photos and videos.', 'i'],
           ['Content Credentials', 'https://verify.contentauthenticity.org/', 'Reads the signed history that some cameras and AI tools attach to a picture.'],
@@ -39,7 +39,7 @@ export default {
         ] },
         { title: 'Make it clearer', tools: [
           ['Upscayl', 'https://upscayl.org/', 'Makes small or blurry pictures larger and sharper.', 'i'],
-          ['Depix', 'https://github.com/spipm/Depix', 'Recovers text from a pixelated screenshot. It shows why blurring is not hiding.', 'p i']
+          ['Depix', 'https://codeberg.org/spipm/Depixelization_poc', 'Recovers text from a pixelated screenshot. It shows why pixelating is not hiding.', 'p i']
         ] }
       ]
     },
@@ -52,6 +52,7 @@ export default {
           ['YouTube Metadata', 'https://mattw.io/youtube-metadata/', 'Everything YouTube knows about a video or channel on one page.'],
           ['Unlisted Videos', 'https://unlistedvideos.com/', 'A list of unlisted YouTube videos that people sent in.', 'p'],
           ['Find YouTube Video', 'https://findyoutubevideo.thetechrobo.ca/', 'Looks for a deleted video in the web archives.'],
+          ['Hadzy', 'https://hadzy.com/', 'Searches and sorts all the comments under a YouTube video.']
         ] },
         { title: 'Any video', tools: [
           ['yt-dlp', 'https://github.com/yt-dlp/yt-dlp', 'Saves video from thousands of sites, with its details.', 'i'],
@@ -87,13 +88,14 @@ export default {
           ['NASA Worldview', 'https://worldview.earthdata.nasa.gov/', 'A daily satellite picture of the whole planet, going back over 20 years.'],
           ['Zoom Earth', 'https://zoom.earth/', 'Near-live weather satellites, storms and fires.'],
           ['NASA FIRMS', 'https://firms.modaps.eosdis.nasa.gov/map/', 'Fires seen from space in the last hours. Used to spot wildfires and strikes.', 'p'],
-          ['Earth Engine Timelapse', 'https://earthengine.google.com/timelapse/', 'Watch any place change from 1984 to now.'],
+          ['Earth Engine Timelapse', 'https://earthengine.google.com/timelapse/', 'Watch any place change from 1984 to 2022.'],
           ['USGS EarthExplorer', 'https://earthexplorer.usgs.gov/', 'Decades of aerial and satellite pictures, back to spy photos from the 1960s.', 'a'],
           ['Soar Atlas', 'https://soaratlas.com/', 'Satellite, drone and old maps that people share.'],
           ['Satellites.pro', 'https://satellites.pro/', 'Compares the satellite maps of several providers for one place.']
         ] },
         { title: 'Work out where a photo was taken', tools: [
           ['SunCalc', 'https://www.suncalc.org/', 'Shows where the sun stands and how long shadows are, for any place and time.'],
+          ['ShadeMap', 'https://shademap.app/', 'Draws the shadows of buildings and hills on a map, for any date and hour.', 'l'],
           ['PeakVisor', 'https://peakvisor.com/', 'Names the mountains on a skyline.', 'l'],
           ['Overpass Turbo', 'https://overpass-turbo.eu/', 'Asks OpenStreetMap for every object of one kind in an area.'],
           ['OpenStreetMap Search', 'https://osm-search.bellingcat.com/', 'Finds places where things stand near each other, like a school next to a bridge.', 'a'],
@@ -110,6 +112,7 @@ export default {
           ['Submarine Cable Map', 'https://www.submarinecablemap.com/', 'Every internet cable under the sea and where it lands.'],
           ['OpenRailwayMap', 'https://www.openrailwaymap.org/', 'Railway lines, signals and speed limits worldwide.'],
           ['MapChecking', 'https://www.mapchecking.com/', 'Works out how many people fit in an area, to test crowd claims.'],
+          ['Liveuamap', 'https://liveuamap.com/', 'News from wars and crises, pinned on a live map.', 'l'],
           ['GeoNames', 'https://www.geonames.org/', 'Place names in every language and spelling.'],
           ['Free Map Tools', 'https://www.freemaptools.com/', 'Draw a radius, measure a distance, find postcodes inside a circle.']
         ] }
@@ -133,7 +136,7 @@ export default {
         { title: 'Ships', tools: [
           ['MarineTraffic', 'https://www.marinetraffic.com/', 'A live map of ships at sea and in port.', 'l'],
           ['VesselFinder', 'https://www.vesselfinder.com/', 'Live ship positions and port calls.', 'l'],
-          ['MyShipTracking', 'https://www.myshiptracking.com/', 'Live ship map with more free history than most.'],
+          ['MyShipTracking', 'https://www.myshiptracking.com/', 'Another live map of ships and ports.'],
           ['Global Fishing Watch', 'https://globalfishingwatch.org/map/', 'Fishing boats worldwide, also when they switch their trackers off.', 'p'],
           ['Equasis', 'https://www.equasis.org/', 'Owner, inspections and history of any merchant ship.', 'a'],
           ['ShipSpotting', 'https://www.shipspotting.com/', 'Photos of ships, searchable by name or number.'],
@@ -159,13 +162,12 @@ export default {
       ]
     },
     {
-      id: 'signals', title: 'Wi-Fi and radio', icon: 'cell-tower', desc: 'The air is full of signals anyone may receive. These map them or let you listen.',
+      id: 'signals', title: 'Wi-Fi and radio', icon: 'cell-tower', desc: 'The air is full of signals. These map them or let you listen, which not every country allows.',
       sections: [
         { title: 'Wi-Fi and phone masts', tools: [
           ['WiGLE', 'https://wigle.net/', 'A world map of Wi-Fi networks. Look up a network’s name to see where it is.', 'p a'],
           ['OpenCelliD', 'https://opencellid.org/', 'Where mobile phone masts stand, worldwide.'],
-          ['CellMapper', 'https://www.cellmapper.net/map', 'Phone masts and their reach, by network.'],
-          ['FCC ID', 'https://fccid.io/', 'Photos of the inside, manuals and test reports of any wireless gadget.', 'p']
+          ['CellMapper', 'https://www.cellmapper.net/map', 'Phone masts and their reach, by network.']
         ] },
         { title: 'Listen', tools: [
           ['Broadcastify', 'https://www.broadcastify.com/', 'Listen live to police, fire and ambulance radio.', 'p'],
@@ -175,6 +177,8 @@ export default {
           ['Priyom', 'https://priyom.org/', 'Times and frequencies of number stations, the spy broadcasts on short wave.', 'p']
         ] },
         { title: 'Look up', tools: [
+          ['FCC ID', 'https://fccid.io/', 'Photos of the inside, manuals and test reports of any wireless gadget.', 'p'],
+          ['MAC Vendors', 'https://macvendors.com/', 'Names the maker of a device from its MAC address.'],
           ['FCC licence search', 'https://wireless2.fcc.gov/UlsApp/UlsSearch/searchLicense.jsp', 'Radio licences. Amateur ones show the holder’s name and address.', 'US'],
           ['RadioReference', 'https://www.radioreference.com/db/', 'Which frequencies police, airports and companies use.', 'US'],
           ['Signal Identification Wiki', 'https://www.sigidwiki.com/', 'Name an unknown radio signal by how it looks and sounds.'],
