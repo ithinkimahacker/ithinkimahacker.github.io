@@ -35,6 +35,23 @@ const anilist = async u => {
   throw new Error(r.status);
 };
 
+// Tumblr sends a blog that exists on to its picture, and that step is often closed to pages on other sites,
+// so the browser gives no answer at all. A blog that is not there always answers 404.
+// When there is no answer, ask for a name that cannot exist. If that one answers 404, Tumblr is working and the blog is there.
+const tumblr = async u => {
+  const api = name => `https://api.tumblr.com/v2/blog/${e(name)}.tumblr.com/avatar/64`;
+  try {
+    const r = await ask(api(u));
+    if (r.ok) return true;
+    if (r.status === 404) return false;
+    throw new Error(r.status);
+  } catch (error) {
+    if (error.name !== 'TypeError') throw error;
+    if ((await ask(api(`no-such-blog-${Math.random().toString(36).slice(2)}`))).status === 404) return true;
+    throw error;
+  }
+};
+
 const HOST = /^[a-z0-9-]+$/i;         // names that can be part of a web address
 const WORD = /^[a-z0-9_]+$/i;
 
@@ -68,7 +85,7 @@ export const SITES = [
   ['Lemmy (lemmy.world)', u => `https://lemmy.world/u/${u}`, status(u => `https://lemmy.world/api/v3/user?username=${e(u)}`, [400, 404]), WORD],
   ['Matrix (matrix.org)', u => `https://matrix.to/#/@${u}:matrix.org`, status(u => `https://matrix.org/_matrix/client/v3/profile/${e(`@${u.toLowerCase()}:matrix.org`)}`)],
   ['Farcaster', u => `https://farcaster.xyz/${u}`, status(u => `https://fnames.farcaster.xyz/transfers/current?name=${e(u.toLowerCase())}`), HOST],
-  ['Tumblr', u => `https://www.tumblr.com/${u}`, status(u => `https://api.tumblr.com/v2/blog/${e(u)}.tumblr.com/avatar/64`), HOST],
+  ['Tumblr', u => `https://www.tumblr.com/${u}`, tumblr, HOST],
   ['WordPress.com', u => `https://${u}.wordpress.com/`, status(u => `https://public-api.wordpress.com/rest/v1.1/sites/${e(u)}.wordpress.com`), /^[a-z0-9]+$/i],
   ['Gravatar', u => `https://gravatar.com/${u}`, status(u => `https://gravatar.com/${e(u)}.json`), /^[a-z0-9]+$/i],
   ['Trello', u => `https://trello.com/u/${u}`, status(u => `https://api.trello.com/1/members/${e(u)}?fields=username`), WORD],

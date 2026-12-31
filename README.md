@@ -12,12 +12,12 @@ OSINT means finding things out from public sources. Every tool here only reads w
 
 | Check | What it does | Where your text goes |
 | --- | --- | --- |
-| Email | Lists the known data leaks that hold the address. | XposedOrNot, straight from your browser. |
-| Phone number | Works out the country and type in your browser, and gives links to look the number up. | Nowhere, until you open a link. |
-| Username | Asks 47 sites if an account with that name exists. | Each of those sites, straight from your browser. |
+| Email | Lists the known data leaks that hold the address, and says if password-stealing malware took logins for it. | XposedOrNot, straight from your browser. LeakCheck and Hudson Rock, through the relay. |
+| Phone number | Lists the leaks that hold the number. Works out its country and type in your browser. | LeakCheck, through the relay. |
+| Username | Asks 47 sites if an account with that name exists, and lists the leaks that hold the name. | Each of those sites, straight from your browser. LeakCheck and Hudson Rock, through the relay. |
 | Password | Says how many times a password shows up in leaks. | Nowhere. Only the first 5 characters of a scrambled copy (SHA-1) go to Have I Been Pwned. |
 
-The site has no server of its own and keeps nothing.
+The site keeps nothing. Its only server part is a small relay that passes questions on. It is explained below.
 
 **The tool list**
 
@@ -75,24 +75,24 @@ PLAYWRIGHT_FROM=/folder/with/node_modules/ node tools/links.mjs
 
 Or [open an issue](https://github.com/SirCreativeZHLM/i-think-im-a-hacker/issues/new) and say which tool.
 
-## The relay (optional)
+## The relay
 
-Two leak services, LeakCheck and Hudson Rock, do not let a web page ask them directly. `relay/worker.mjs` is a small free Cloudflare Worker that passes the question on. With it switched on, the page can also say:
+Two leak services, LeakCheck and Hudson Rock, do not let a web page ask them directly. `relay/worker.mjs` is a small free Cloudflare Worker that passes the question on. With it the page can say:
 
 - which leaks hold a phone number or a username
 - whether password-stealing malware took logins for an email or username
 
-The relay only answers this site, lets each visitor ask 20 times a minute, writes no log, and removes passwords, logins, IP addresses and computer names from the answers before they reach the page.
+The relay only answers this site, limits each visitor to about 20 questions a minute, and writes no log. Before an answer reaches the page it removes passwords, logins, IP addresses and computer names, and the names of leaks from adult, dating and other private sites.
 
-It is off on the public site. When you run the site on your own computer it is on, built into `tools/serve.mjs`.
+Without the relay the site still works. Those parts then show links to the services.
 
-To switch it on for a site of your own:
+To run a relay for a copy of your own:
 
 ```sh
 npx wrangler deploy --config relay/wrangler.jsonc
 ```
 
-Put the address it prints into `js/config.js` as `RELAY`, and add your site’s address to `SITES` at the top of `relay/worker.mjs`.
+Put the address it prints into `js/config.js` as `RELAY`, and add your site’s address to `SITES` at the top of `relay/worker.mjs`. An empty `RELAY` switches it off.
 
 ## Other tools in this folder
 

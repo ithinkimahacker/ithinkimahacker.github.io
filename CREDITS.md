@@ -7,8 +7,8 @@
 | [XposedOrNot](https://xposedornot.com/) | Which leaks hold an email address. |
 | [Pwned Passwords](https://haveibeenpwned.com/Passwords) by Have I Been Pwned | How often a password shows up in leaks. |
 | [Have I Been Pwned](https://haveibeenpwned.com/) | Its public list of leaks marks the private ones this site does not name. |
-| [LeakCheck](https://leakcheck.io/) | Leaks by phone number and username. Only with the relay. |
-| [Hudson Rock](https://www.hudsonrock.com/free-tools) | Logins taken by password-stealing malware. Only with the relay. |
+| [LeakCheck](https://leakcheck.io/) | Leaks by email, phone number and username. Asked through the relay. |
+| [Hudson Rock](https://www.hudsonrock.com/free-tools) | Logins taken by password-stealing malware. Asked through the relay. |
 | [PlayerDB](https://playerdb.co/), [IVR](https://api.ivr.fi/), [ENS Ideas](https://ensideas.com/), [kenkoooo](https://kenkoooo.com/atcoder/) | Minecraft, Steam, Twitch, ENS and AtCoder names in the username check. |
 
 The username check also asks the public address of each site it lists.

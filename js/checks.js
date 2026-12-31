@@ -47,13 +47,15 @@ async function xposed(email) {
   }));
 }
 
-/** One list from both services, newest first. Private sites are taken out and counted. */
-function mergeLeaks(detailed, plain, isSensitive) {
+/** One list from both services, newest first. Private sites are taken out and counted.
+    The relay has already taken them out of its own list and says how many: relayHidden.
+    The two services may hide the same leak, so the larger count is used and not the sum. */
+function mergeLeaks(detailed, plain, isSensitive, relayHidden = 0) {
   const have = new Set(detailed.flatMap(x => [same(x.name), same(x.also || x.name)]));
   const all = [...detailed, ...plain.filter(s => !have.has(same(s.name))).map(s => ({ name: s.name, date: s.date, data: [] }))];
   const shown = all.filter(x => !isSensitive(x.name) && !isSensitive(x.also || ''));
   shown.sort((a, b) => sortKey(b.date).localeCompare(sortKey(a.date)));
-  return { shown, hidden: all.length - shown.length };
+  return { shown, hidden: Math.max(all.length - shown.length, relayHidden) };
 }
 
 function leakRow(x) {
@@ -78,7 +80,7 @@ const FIELDS = {
 /** What LeakCheck knows about a phone number or username: which leaks, and what else was in them. */
 function leakCheckBlock(res, isSensitive, { thing, owner }) {
   if (res.error) return notice('error', esc(problem(res.error, 'LeakCheck')));
-  const { shown, hidden } = mergeLeaks([], res.value.sources || [], isSensitive), found = shown.length + hidden;
+  const { shown, hidden } = mergeLeaks([], res.value.sources || [], isSensitive, res.value.hidden), found = shown.length + hidden;
   if (!found && !res.value.found) return notice('ok', `<b>Not found in any leak we can see.</b>New leaks appear all the time, so check again now and then.`);
   const came = [...new Set((res.value.fields || []).map(f => FIELDS[f]).filter(f => f && f !== `${thing}s` && f !== `phone ${thing}s`))];
   return notice('warn', `<b>${found ? `Found in ${plural(found, 'leak')}.` : `Found ${plural(res.value.found, 'time')} in leaks that have no name.`}</b>${esc(owner)}${hiddenLine(hidden, found)}`)
@@ -111,7 +113,7 @@ const email = {
     const [xon, lc, hr, isSensitive] = await Promise.all([settle(xposed(q)), settle(RELAY && relay(`/leaks?q=${enc(q)}`)), settle(RELAY && relay(`/stealers?email=${enc(q)}`)), sensitive()]);
     if (!alive()) return false;
     if (xon.error && (!RELAY || lc.error)) { out.innerHTML = notice('error', esc(problem(xon.error))); return false; }
-    const { shown, hidden } = mergeLeaks(xon.value || [], lc.value?.sources || [], isSensitive), found = shown.length + hidden;
+    const { shown, hidden } = mergeLeaks(xon.value || [], lc.value?.sources || [], isSensitive, lc.value?.hidden), found = shown.length + hidden;
     const easy = shown.filter(x => ['plaintext', 'easytocrack'].includes(x.risk)).length;
     const missing = [xon.error && 'XposedOrNot', lc.error && 'LeakCheck'].filter(Boolean);
     out.innerHTML = (found

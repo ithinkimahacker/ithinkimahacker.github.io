@@ -11,6 +11,6 @@
   "observability": { "enabled": false },
   // At most 20 questions a minute from one visitor.
   "ratelimits": [
-    { "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 20, "period": 60 } }
+    { "name": "LIMIT", "namespace_id": "7391", "simple": { "limit": 20, "period": 60 } }
   ]
 }
